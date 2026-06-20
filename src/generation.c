@@ -50,19 +50,41 @@ void gen_expr(Generator *g, NodeExpr *expr) {
 
 void gen_stmt(Generator *g, NodeStmt *stmt) {
   char buf[BUF_SIZE];
+  char start_label[32], end_label[32], next_label[32];
 
   switch (stmt->type) {
+  case STMT_WHILE:;
+    sprintf(start_label, "loc%zu", g->label_count++);
+    sprintf(end_label, "loc%zu", g->label_count++);
+
+    sprintf(buf, "%s:\n", start_label);
+    strcat(g->result, buf);
+
+    gen_expr(g, stmt->while_stmt->expr);
+    pop(g, "rax");
+    strcat(g->result, "\ttest rax,tax\n");
+
+    sprintf(buf, "\tjz %s\n", end_label);
+    strcat(g->result, buf);
+
+    gen_scope(g, stmt->while_stmt->scope);
+
+    sprintf(buf, "\tjmp %s\n", start_label);
+    strcat(g->result, buf);
+
+    sprintf(buf, "%s:\n", end_label);
+    strcat(g->result, buf);
+
+    break;
   case STMT_IF:;
     sprintf(buf, "\t; if loc%zu\n", g->label_count);
     strcat(g->result, buf);
 
-    char end_label[32];
     sprintf(end_label, "loc%zu", g->label_count++);
 
     gen_expr(g, stmt->if_stmt->expr);
     pop(g, "rax");
 
-    char next_label[32];
     sprintf(next_label, "loc%zu", g->label_count++);
 
     strcat(g->result, "\ttest rax,rax\n");
@@ -96,7 +118,6 @@ void gen_stmt(Generator *g, NodeStmt *stmt) {
     gen_expr(g, stmt->assign->expr);
     pop(g, "rax");
 
-    char buf[BUF_SIZE];
     size_t offset = (g->stack_size - entry->stack_pos - 1) * QWORD;
 
     sprintf(buf, "\tmov QWORD [rsp + %zu], rax\n", offset);

@@ -21,6 +21,7 @@ static void init_builtin_map() {
   hashmap_insert(&builtin_map, "elif", ELIF);
   hashmap_insert(&builtin_map, "else", ELSE);
   hashmap_insert(&builtin_map, "return", RETURN);
+  hashmap_insert(&builtin_map, "while", WHILE);
 }
 
 void tokenize(Tokenizer *t, Array *a) {

@@ -80,6 +80,11 @@ typedef struct NodeExprBinOp {
   };
 } NodeExprBinOp;
 
+typedef struct NodeStmtWhile {
+  NodeExpr *expr;
+  struct NodeScope *scope;
+} NodeStmtWhile;
+
 typedef struct NodeStmtExit {
   NodeExpr *expr;
 } NodeStmtExit;
@@ -133,6 +138,7 @@ typedef enum NodeStmtType {
   STMT_SCOPE,
   STMT_IF,
   STMT_ASSIGN,
+  STMT_WHILE,
 } NodeStmtType;
 
 typedef struct NodeStmt {
@@ -142,6 +148,7 @@ typedef struct NodeStmt {
     NodeStmtLet *let;
     NodeScope *scope;
     NodeStmtIf *if_stmt;
+    NodeStmtWhile *while_stmt;
     NodeStmtAssign *assign;
   };
 } NodeStmt;

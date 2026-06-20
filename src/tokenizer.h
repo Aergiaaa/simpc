@@ -17,6 +17,12 @@ typedef enum TokenType {
   // builtin
   EXIT,
   RETURN,
+  WHILE,
+
+  // if else
+  IF,
+  ELIF,
+  ELSE,
 
   // datatype
   INT_LIT,
@@ -31,11 +37,6 @@ typedef enum TokenType {
   LET,
   IDENT,
   EQUAL,
-
-  // if else
-  IF,
-  ELIF,
-  ELSE,
 
 } TokenType;
 

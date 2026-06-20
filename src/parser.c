@@ -23,6 +23,7 @@ NodeStmt *parse_stmt_let(Parser *p, NodeStmt *stmt);
 NodeStmt *parse_stmt_scope(Parser *p, NodeStmt *stmt);
 NodeStmt *parse_stmt_assign(Parser *p, NodeStmt *stmt);
 NodeStmt *parse_stmt_if(Parser *p, NodeStmt *stmt);
+NodeStmt *parse_stmt_while(Parser *p, NodeStmt *stmt);
 
 void error_expected(Parser *p, const char *msg);
 
@@ -124,6 +125,7 @@ NodeTerm *parse_term(Parser *p) {
     }
   case LPAREN:;
     {
+      consume_token(p);
       NodeTermParen *paren = alloc(p->allocator, sizeof(NodeTermParen));
       NodeExpr *expr = parse_expr(p, 0);
       if (expr == NULL) {
@@ -334,6 +336,20 @@ NodeStmt *parse_stmt_assign(Parser *p, NodeStmt *stmt) {
 
   stmt->type = STMT_ASSIGN;
   stmt->assign = assign;
+  return stmt;
+}
+
+NodeStmt *parse_stmt_while(Parser *p, NodeStmt *stmt) {
+  try_consume_token_with_err(p, LPAREN);
+
+  NodeStmtWhile *while_stmt = alloc(p->allocator, sizeof(NodeStmtWhile));
+  while_stmt->expr = parse_expr(p, 0);
+
+  try_consume_token_with_err(p, RPAREN);
+
+  while_stmt->scope = parse_scope(p);
+  stmt->type = STMT_WHILE;
+  stmt->while_stmt = while_stmt;
   return stmt;
 }
 
