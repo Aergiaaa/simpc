@@ -1,4 +1,3 @@
-START        v
 
 [Prog] -> [stmt*]
 
@@ -40,8 +39,8 @@ START        v
 					{ [ident]
 					{ [paren]
 
-[int_lit] -> angka // 1, 2
+[int_lit] -> angka
 
-[ident] -> identifier // luas, lebar
+[ident] -> identifier
 
 [paren] -> [expr]

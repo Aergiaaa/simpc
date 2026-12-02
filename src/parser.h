@@ -53,6 +53,7 @@ static inline Token *try_consume_token_with_err(Parser *p, TokenType type) {
   if (tok != NULL && tok->type == type) {
     return consume_token(p);
   }
-  error_expected(p, tok->str);
+
+  error_expected(p, token_type_to_string(type));
   return NULL;
 }

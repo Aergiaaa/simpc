@@ -1,0 +1,7 @@
+let a=67;
+
+if (a) {
+	exit(a);
+} else {
+	exit(a+2);
+}

@@ -88,3 +88,5 @@ static inline char consume_char(Tokenizer *t) {
   ;
   return t->str[t->curr_index++];
 }
+
+const char *token_type_to_string(TokenType type);

@@ -286,3 +286,46 @@ void freeToken(void *elem) {
   if (t->need_free)
     free((char *)t->str);
 }
+
+const char *token_type_to_string(TokenType type) {
+  switch (type) {
+  case PLUS:
+    return "+";
+  case DASH:
+    return "-";
+  case STAR:
+    return "*";
+  case FSLASH:
+    return "/";
+  case EXIT:
+    return "exit";
+  case RETURN:
+    return "return";
+  case WHILE:
+    return "while";
+  case IF:
+    return "if";
+  case ELIF:
+    return "elif";
+  case ELSE:
+    return "else";
+  case SEMICOL:
+    return ";";
+  case LPAREN:
+    return "(";
+  case RPAREN:
+    return ")";
+  case LBRACE:
+    return "[";
+  case RBRACE:
+    return "]";
+  case LET:
+    return "let";
+  case EQUAL:
+    return "=";
+
+  // [under construction]
+  default:
+    return "smth";
+  }
+}
